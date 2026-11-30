@@ -20,6 +20,38 @@ to log in) and renders locally. Needs Node.js 20+ and ffmpeg; Playwright's Chrom
 needs an OpenAI API key, or the user records it. A video takes a few hours of mostly unattended work (a render alone is
 15–20 min); the voice costs cents.
 
+## First: where are you running? / 先確認在哪裡執行
+
+Before anything else, run `echo "$CLAUDE_CODE_REMOTE"`. If it prints `true` (a cloud session, including the Claude app's
+cloud environments), or you have no shell at all (claude.ai chat), **you are not on the user's computer and this skill
+cannot make the video here.** Then:
+
+- **Do not try anyway.** Do not open the product's site, install packages, run the template's tests, or ask to use the
+  user's computer or folders. The product is blocked by the cloud network allowlist, no login window can open, and remote
+  commands time out long before a render ends: every attempt fails and costs the user time.
+- **Answer in one short message**, in the user's language, along these lines:
+
+  > 這個 skill 要在你的電腦上跑：它用本機瀏覽器錄你的產品，影片也在本機輸出。這個對話在雲端，所以這裡沒辦法錄影和做影片。
+  >
+  > **1 分鐘開始：** 打開 Claude 桌面版 → **Code** 分頁 → 確認在**本機**執行（不是雲端環境）→ 選一個資料夾（例如 `Videos`）→ 貼上：
+  > 「用 https://github.com/SoWork-dev/b2b-saas-demo-skills 幫我的 SaaS 做產品介紹影片」。也可以在終端機執行 `claude` 再貼上。
+  >
+  > **先備好：** 一個裡面沒有真實客戶資料的示範帳號（錄影會真的在正式站建立內容；帳密之後放 `.env`，不要貼在對話裡）、
+  > OpenAI API key（配音用，一支幾毛錢；也可以自己錄）、Node.js 20 以上、ffmpeg、約 1 GB 空間。
+  >
+  > 要不要我先在這裡把三個族群的腳本草稿寫好？到 Code 分頁貼上就能接著用。
+
+  (In English: it runs on your computer — it records your product in a local browser and renders locally; this conversation
+  is in the cloud. Open the Claude desktop app → Code tab → make sure it runs locally → pick a folder → paste the prompt.
+  Have ready: a demo account with no real customer data, an OpenAI API key or your own voice, Node.js 20+, ffmpeg, 1 GB.
+  Offer to draft the scripts here.)
+- **What you can do here: draft the scripts.** If the user wants, ask step 1's questions and propose three audiences
+  (step 5) from what they tell you and the product's public website, if you can read it. Write each draft in
+  `references/storyboard-format.md` with `—` in the screenshot column, and end with **one block to paste** into the local
+  session: the step 1 answers and the storyboards, headed `腳本草稿（請在第 4 步確認功能都已上線）`.
+
+On the user's computer, go on with step 0.
+
 ## The workflow / 流程
 
 Steps marked **(ask)** need the user's answer before you go on. Ask one question at a time; when the user hands you a choice,
@@ -37,6 +69,14 @@ npm test            # the template's own tests (≈10 min) must pass before you 
 
 If `node`, `npm` or `ffmpeg` is missing, tell the user how to install it for their system and wait. Everything below happens
 in this folder.
+
+While `npm install` and the tests run, tell the user once what to have ready, so nothing stops them halfway: a demo account
+with no real customer data (recording creates posts, images and schedules on the live product), its credentials in `.env`
+(never in the chat), an OpenAI API key or their own recorded lines, and about half a day for the first video, mostly
+unattended.
+
+If the user brings script drafts from an earlier conversation, use them: confirm the step 1 answers instead of asking again,
+and in step 5 start from the drafts, changing only what step 4 shows is not live.
 
 ### 1. Brand and product (ask) / 品牌與產品
 
@@ -74,7 +114,8 @@ Only live features go in a video.
 
 ### 5. Audiences and scripts (ask) / 族群與腳本
 
-Propose **three** audiences (two to four if the product calls for it). For each, write `storyboards/<audience>.md` in `references/storyboard-format.md`:
+Propose **three** audiences (two to four if the product calls for it). If the product is the one in this repository's
+`examples/` (onBrand Studio), propose audiences other than the example's (freelancers) so the new videos do not repeat it. For each, write `storyboards/<audience>.md` in `references/storyboard-format.md`:
 
 - a pain (≈12 s, 3 short lines), a bridge that names the product and lights the steps (≈5 s),
 - **3–5 steps** = the progress bar (`步驟：A｜B｜C`), each one or two recorded shots of 4–7 s,

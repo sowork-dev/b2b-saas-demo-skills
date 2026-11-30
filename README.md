@@ -22,6 +22,10 @@ to sign in) and renders the video on your machine.
 請在**自己電腦上的 Claude** 使用：Claude 桌面版的 Code 分頁，或終端機的 Claude Code。claude.ai 網頁對話與雲端工作階段都不支援，
 因為要在本機瀏覽器錄下你的產品（可能會跳出視窗請你登入），並在本機輸出影片。
 
+In a cloud session or claude.ai chat, Claude tells you so straight away and can draft the scripts for three audiences there;
+paste the drafts into Claude on your computer to continue. 在雲端或網頁對話裡，Claude 會直接說明，並可以先寫好三個族群的腳本草稿，
+之後貼到電腦上的 Claude 接著做。
+
 | | |
 |---|---|
 | **Software / 軟體** | Node.js 20+, ffmpeg, ≈1 GB of disk. Claude installs Playwright's Chromium in the first step. Node.js 20 以上、ffmpeg、約 1 GB 空間。 |
@@ -32,7 +36,9 @@ to sign in) and renders the video on your machine.
 
 ## Start / 開始
 
-Open Claude Code (desktop app, Code tab, or `claude` in a terminal) and paste:
+Open the Claude desktop app → **Code** tab → make sure it runs **locally** (not in a cloud environment) → pick a folder such as
+`Videos` — or run `claude` in a terminal — and paste:
+打開 Claude 桌面版 → **Code** 分頁 → 確認在**本機**執行（不是雲端環境）→ 選一個資料夾（例如 `Videos`），或在終端機執行 `claude`，然後貼上：
 
 > Make a product intro video of my SaaS with https://github.com/SoWork-dev/b2b-saas-demo-skills
 >
