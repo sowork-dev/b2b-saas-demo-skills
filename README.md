@@ -29,10 +29,10 @@ paste the drafts into Claude on your computer to continue. 在雲端或網頁對
 | | |
 |---|---|
 | **Software / 軟體** | Node.js 20+, ffmpeg, ≈1 GB of disk. Claude installs Playwright's Chromium in the first step. Node.js 20 以上、ffmpeg、約 1 GB 空間。 |
-| **Product / 產品** | A demo account on your live product with nothing real in it — Claude creates fictional demo data there. 正式站的示範帳號（裡面不要有真實資料）。 |
-| **Voice / 配音** | An OpenAI API key (cents per video), or record the lines yourself. OpenAI 金鑰（一支影片幾毛錢），或自己錄。 |
+| **Product / 產品** | A demo account on your own live product with nothing real in it — Claude creates fictional demo data there. 你自己產品正式站上的示範帳號（裡面不要有真實資料）。 |
+| **Voice / 配音** | Your choice: OpenAI (most natural, cents per video, needs an API key), free Microsoft Edge voices (no key), or record the lines yourself. 三選一：OpenAI（最自然，一支幾毛錢，要金鑰）、免費的 Edge 語音（不用金鑰）、或自己錄。 |
 | **Time / 時間** | Half a day for the first video, mostly unattended: exploring, recording, a 15–20 min render per video. You answer a few questions and approve the scripts. 第一支約半天，大多不用顧：逛產品、錄影、每支算圖 15–20 分鐘；你只要回答幾個問題、確認腳本。 |
-| **Cost / 費用** | Your Claude plan, plus the voice-over above. Claude 方案，加上配音費用。 |
+| **Cost / 費用** | Your Claude plan; the voice-over is free with Edge voices or your own recordings. Claude 方案；配音用 Edge 或自己錄就免費。 |
 
 ## Start / 開始
 

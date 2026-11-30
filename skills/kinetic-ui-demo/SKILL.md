@@ -17,8 +17,8 @@ worked example (storyboard, recording steps, clips, scenes, voice).
 **Runs on the user's computer only / 只支援電腦版:** the Claude desktop app (Code tab) or Claude Code in a terminal.
 Not claude.ai chat, not a cloud session: it records the live product in a local browser (and a window may open for the user
 to log in) and renders locally. Needs Node.js 20+ and ffmpeg; Playwright's Chromium is installed in step 0. The voice-over
-needs an OpenAI API key, or the user records it. A video takes a few hours of mostly unattended work (a render alone is
-15–20 min); the voice costs cents.
+is the user's choice: OpenAI (best, cents per video, needs an API key), free Microsoft Edge voices (no key), or their own
+recordings. A video takes a few hours of mostly unattended work (a render alone is 15–20 min).
 
 ## First: where are you running? / 先確認在哪裡執行
 
@@ -36,14 +36,15 @@ cannot make the video here.** Then:
   > **1 分鐘開始：** 打開 Claude 桌面版 → **Code** 分頁 → 確認在**本機**執行（不是雲端環境）→ 選一個資料夾（例如 `Videos`）→ 貼上：
   > 「用 https://github.com/SoWork-dev/b2b-saas-demo-skills 幫我的 SaaS 做產品介紹影片」。也可以在終端機執行 `claude` 再貼上。
   >
-  > **先備好：** 一個裡面沒有真實客戶資料的示範帳號（錄影會真的在正式站建立內容；帳密之後放 `.env`，不要貼在對話裡）、
-  > OpenAI API key（配音用，一支幾毛錢；也可以自己錄）、Node.js 20 以上、ffmpeg、約 1 GB 空間。
+  > **先備好：** 你自己產品正式站上的示範帳號，裡面不要有真實客戶資料（錄影會真的在站上建立內容；帳密之後放 `.env`，
+  > 不要貼在對話裡）；Node.js 20 以上、ffmpeg、約 1 GB 空間。配音可選 OpenAI（一支幾毛錢）、免費的 Edge 語音，或自己錄。
   >
   > 要不要我先在這裡把三個族群的腳本草稿寫好？到 Code 分頁貼上就能接著用。
 
   (In English: it runs on your computer — it records your product in a local browser and renders locally; this conversation
   is in the cloud. Open the Claude desktop app → Code tab → make sure it runs locally → pick a folder → paste the prompt.
-  Have ready: a demo account with no real customer data, an OpenAI API key or your own voice, Node.js 20+, ffmpeg, 1 GB.
+  Have ready: a demo account on your own live product with no real customer data, Node.js 20+, ffmpeg, 1 GB; for the voice,
+  an OpenAI key, the free Edge voices, or your own recordings.
   Offer to draft the scripts here.)
 - **What you can do here: draft the scripts.** If the user wants, ask step 1's questions and propose three audiences
   (step 5) from what they tell you and the product's public website, if you can read it. Write each draft in
@@ -71,8 +72,9 @@ If `node`, `npm` or `ffmpeg` is missing, tell the user how to install it for the
 in this folder.
 
 While `npm install` and the tests run, tell the user once what to have ready, so nothing stops them halfway: a demo account
-with no real customer data (recording creates posts, images and schedules on the live product), its credentials in `.env`
-(never in the chat), an OpenAI API key or their own recorded lines, and about half a day for the first video, mostly
+on their own live product with no real customer data (recording creates content there), its credentials in `.env`
+(never in the chat), a choice of voice for later (OpenAI with a key, the free Edge voices, or their own recordings — step 9),
+and about half a day for the first video, mostly
 unattended.
 
 If the user brings script drafts from an earlier conversation, use them: confirm the step 1 answers instead of asking again,
@@ -81,10 +83,13 @@ and in step 5 start from the drafts, changing only what step 4 shows is not live
 ### 1. Brand and product (ask) / 品牌與產品
 
 Brand name, product name, website, the one-line promise, the language of the video (on-screen text and voice).
+The product is **the user's own**: ask for it. Never take the product, its website or its login URL from `examples/`, the
+folder name or a guess; the example is only a reference for how files are written. Only if the user says their product is
+the example's (onBrand Studio) may you reuse its brand files, and then confirm the website with them.
 
 ### 2. Access to the live product (ask) / 登入資訊
 
-A **demo account** on the live product, with nothing real in it — you will create fictional demo data there. Say plainly that
+A **demo account** on the user's own live product (the website from step 1), with nothing real in it — you will create fictional demo data there. Say plainly that
 recording writes to the live product (posts, images, schedules, links). Never ask for a password in the chat. Pick the way in
 that fits the product and set it in `brand.config.ts` → `site`:
 
@@ -153,10 +158,19 @@ Copy the example's `tests/video.mjs` checks (duration, stage colours, QR decodes
 
 ### 9. Voice and final cut / 配音與成品
 
-`node scripts/voice.mjs <audience> --rate 1.2` synthesizes each line with OpenAI TTS (voice and reading instructions in
-`brand.voice`), places it at its shot's start, then speeds video and voice up together → `output/<audience>-final.mp4`.
-Offer 2–3 voices as samples first. The user may record the lines instead (one file per line). Listen, or transcribe the lines
-back, before you deliver: names and URLs are where synthetic voices stumble.
+**(ask)** Let the user choose where the voice comes from (`brand.voice.engine`, or `--engine`):
+
+- `openai` — the most natural reading, follows `brand.voice.instructions` (accent, energy, pace); cents per video; needs
+  `OPENAI_API_KEY` in `.env`.
+- `edge` — free Microsoft Edge voices, no key (`brand.voice.edge`, e.g. `zh-TW-HsiaoChenNeural`, `zh-TW-YunJheNeural`,
+  `en-US-AvaNeural`). Flatter, ignores instructions. It is an unofficial service that may change or stop; tell the user to
+  check its terms if the video is commercial.
+- `files` — the user records each line: `voice/<audience>/01.m4a`, `02.m4a`… (shot number); the script lists any missing.
+
+Make samples first so the user can hear them: `node scripts/voice.mjs <audience> --sample --engine edge` (and `--engine openai`,
+other `--voice`s) → `output/voice/samples/`. Then `node scripts/voice.mjs <audience> --rate 1.2` places each line at its
+shot's start and speeds video and voice up together → `output/<audience>-final.mp4`. Listen, or transcribe the lines back,
+before you deliver: names and URLs are where synthetic voices stumble.
 
 ### 10. Deliver / 交付
 

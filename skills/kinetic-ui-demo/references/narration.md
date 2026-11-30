@@ -28,5 +28,6 @@ Example (Freelancer, ×1.2):
 
 `brand.voice.name` and `instructions` drive OpenAI TTS (`gpt-4o-mini-tts`): describe accent, energy and pace in words
 ("Taiwanese Mandarin, upbeat, brisk, not a newsreader") and how to read English names and the URL. Offer the user 2–3
-voices as samples first. A user recording works the same way: one file per line, trimmed and placed at its shot's start.
+voices as samples first. The free `edge` engine reads plainly and ignores the instructions; listen for the product name and
+URL. A user recording (`files`) works the same way: one file per line, trimmed and placed at its shot's start.
 Check the result by ear, or transcribe it back, before delivery.

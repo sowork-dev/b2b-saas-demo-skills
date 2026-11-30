@@ -20,8 +20,13 @@ export const brand = {
   logo: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#171717" stroke-width="6"/></svg>',
   /** Word before the step number on the step chip, e.g. 「步驟」 → 「步驟 2／5 寫文案」. */
   stepWord: 'Step',
-  /** Voice-over (scripts/voice.mjs): OpenAI TTS voice and how to read the lines. */
+  /**
+   * Voice-over (scripts/voice.mjs). engine: 'openai' (best, cents per video, needs OPENAI_API_KEY), 'edge' (free
+   * Microsoft Edge voices, no key) or 'files' (the user's own recordings in voice/<video>/). Leave it out to use
+   * openai when a key is set, otherwise edge. name + instructions are for openai; edge is the Edge voice.
+   */
   voice: {
+    edge: 'en-US-AvaNeural',
     name: 'shimmer',
     instructions: 'Friendly and upbeat, like showing a friend a tool you love; brisk pace, not a newsreader. Read English names in English.',
   },

@@ -13,6 +13,7 @@
     "@motion-canvas/2d": "3.17.2",
     "@motion-canvas/core": "3.17.2",
     "@phosphor-icons/core": "2.1.1",
+    "node-edge-tts": "1.2.12",
     "qrcode": "1.5.4"
   },
   "devDependencies": {
