@@ -1,0 +1,6 @@
+node_modules/
+output/
+# your passwords and API key (DEMO_EMAIL, DEMO_PASSWORD, OPENAI_API_KEY) — never commit
+.env
+# strings record.mjs hides in every recording (real names, emails) — never commit
+.recording-deny

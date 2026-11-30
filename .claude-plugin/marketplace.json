@@ -1,0 +1,16 @@
+{
+  "name": "b2b-saas-demo-skills",
+  "owner": {
+    "name": "SoWork-dev"
+  },
+  "metadata": {
+    "description": "B2B SaaS demo video skills for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "b2b-saas-demo-skills",
+      "source": "./",
+      "description": "Skills for making B2B SaaS product videos with Claude Code. First skill: kinetic-ui-demo — a product intro per audience from real screen recordings, with a fixed branded frame, step progress bar, subtitles and voice-over."
+    }
+  ]
+}

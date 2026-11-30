@@ -1,0 +1,11 @@
+node_modules/
+output/
+.superpowers/
+*.webm
+# Trimmed, masked, leak-checked clips used by the onBrand videos (raw recordings stay out).
+!examples/onbrand/kinetic-ui-demo/reference/recordings/*.webm
+*.meta.bak
+# strings record.mjs hides in every recording (real names, emails) — never commit
+.recording-deny
+# credentials (see .env.example) — never commit
+.env

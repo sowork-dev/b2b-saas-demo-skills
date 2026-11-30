@@ -1,0 +1,28 @@
+{
+  "title": "Your Product in 70 seconds: plan, write and schedule a week of posts",
+  "intro": "One person, five clients, four channels. Here is how a week of posts gets done.",
+  "rate": 1.2,
+  "chapters": {
+    "intro": "The problem",
+    "end": "Start free"
+  },
+  "links": [
+    {
+      "label": "Start free",
+      "url": "https://example.com"
+    }
+  ],
+  "tags": [
+    "social media",
+    "content marketing",
+    "scheduling",
+    "freelancer"
+  ],
+  "thumbnail": {
+    "text": "A week of posts\nin one afternoon",
+    "highlight": [
+      "one afternoon"
+    ],
+    "image": "output/test-youtube/frame.png"
+  }
+}

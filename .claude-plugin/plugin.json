@@ -1,0 +1,18 @@
+{
+  "name": "b2b-saas-demo-skills",
+  "version": "0.3.0",
+  "description": "Skills for making B2B SaaS product videos with Claude Code: product intros per audience from real screen recordings, with subtitles and voice-over. Each skill is one video style, with a template and a worked example.",
+  "author": {
+    "name": "SoWork-dev"
+  },
+  "homepage": "https://github.com/SoWork-dev/b2b-saas-demo-skills",
+  "repository": "https://github.com/SoWork-dev/b2b-saas-demo-skills",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "demo",
+    "saas",
+    "motion-canvas",
+    "marketing"
+  ]
+}
